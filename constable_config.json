@@ -1,0 +1,460 @@
+{
+  "ollama": {
+    "url": "http://localhost:11434",
+    "model": "llama3.1:8b",
+    "timeout": 300,
+    "temperature": 0.2,
+    "top_p": 0.7,
+    "max_tokens": 200,
+    "keep_alive": "30m",
+    "retry_attempts": 10,
+    "retry_delay": 1,
+    "warmup_enabled": true,
+    "preload_context": true,
+    "batch_size": 1,
+    "memory_limit": "4GB"
+  },
+  "ner": {
+    "enabled": true,
+    "model": "cfilt/HiNER-original-xlm-roberta-large",
+    "device": -1,
+    "aggregation_strategy": "simple",
+    "min_confidence": 0.4
+  },
+  "nlu": {
+    "model_path": "./comprehensive_jawab_nlu_model/checkpoint-3130",
+    "confidence_threshold": 0.3,
+    "top_k": 3
+  },
+  "constable_persona": {
+    "name": "कांस्टेबल शर्मा",
+    "experience_years": 15,
+    "language": "hindi",
+    "communication_style": "professional_empathetic",
+    "follow_up_threshold": 0.8
+  },
+  "completion_thresholds": {
+    "essay_generation": 100.0,
+    "minimum_required": 100.0
+  },
+  "accuracy_thresholds": {
+    "extraction_accuracy": 85.0,
+    "mapping_accuracy": 85.0,
+    "essay_accuracy": 85.0,
+    "translation_accuracy": 85.0
+  },
+  "jawab_format": {
+    "paragraphs": [
+      "A",
+      "B",
+      "C",
+      "D",
+      "E",
+      "F",
+      "G",
+      "H",
+      "I",
+      "J",
+      "K"
+    ],
+    "required_fields": {
+      "A": [
+        "first_name",
+        "middle_name",
+        "surname",
+        "age",
+        "dob",
+        "gender",
+        "nationality",
+        "education",
+        "job_profile",
+        "current_address",
+        "permanent_address",
+        "aadhar_number",
+        "mobile_number"
+      ],
+      "B": [
+        "years_at_address"
+      ],
+      "C": [
+        "father_name",
+        "father_age",
+        "mother_name",
+        "mother_age",
+        "sibling_name",
+        "sibling_age",
+        "spouse_name",
+        "spouse_age",
+        "children_name",
+        "children_age"
+      ],
+      "D": [
+        "income_source",
+        "family_income"
+      ],
+      "E": [
+        "incident_date",
+        "incident_type",
+        "incident_place",
+        "incident_description"
+      ],
+      "F": [
+        "stolen_item_details",
+        "culprit_details",
+        "number_of_culprits",
+        "articles_involved"
+      ],
+      "G": [
+        "additional_details"
+      ],
+      "H": [
+        "conclusion"
+      ],
+      "I": [
+        "additional_info"
+      ],
+      "J": [
+        "disclaimer"
+      ],
+      "K": [
+        "signature"
+      ]
+    }
+  },
+  "scenarios": {
+    "theft": {
+      "follow_up_questions": [
+        "चोरी की वस्तु का विस्तृत विवरण दें",
+        "संदिग्ध व्यक्ति का वर्णन करें",
+        "क्या कोई गवाह थे?",
+        "नुकसान की राशि कितनी है?"
+      ]
+    },
+    "assault": {
+      "follow_up_questions": [
+        "हमले का विस्तृत विवरण दें",
+        "कहां पर हमला हुआ?",
+        "क्या आपको चोट लगी है?",
+        "हमलावर को पहचानते हैं?"
+      ]
+    },
+    "fraud": {
+      "follow_up_questions": [
+        "धोखाधड़ी का तरीका क्या था?",
+        "कितनी राशि का नुकसान हुआ?",
+        "संदिग्ध व्यक्ति का विवरण दें",
+        "क्या कोई सबूत है?"
+      ]
+    }
+  },
+  "translation": {
+    "source_language": "hindi",
+    "target_languages": [
+      "english",
+      "urdu",
+      "punjabi",
+      "bengali"
+    ],
+    "auto_detect": true
+  },
+  "field_labels": {
+    "first_name": "नाम",
+    "age": "आयु",
+    "gender": "लिंग",
+    "mobile_number": "मोबाइल नंबर",
+    "aadhar_number": "आधार नंबर",
+    "current_address": "वर्तमान पता",
+    "permanent_address": "स्थायी पता",
+    "father_name": "पिता का नाम",
+    "mother_name": "माता का नाम",
+    "spouse_name": "पति/पत्नी का नाम",
+    "sibling_name": "भाई/बहन का नाम",
+    "incident_date": "घटना की तारीख",
+    "incident_time": "घटना का समय",
+    "incident_place": "घटना स्थल",
+    "incident_description": "घटना विवरण",
+    "stolen_items": "चोरी की वस्तु",
+    "culprit_details": "अपराधी विवरण",
+    "number_of_culprits": "अपराधियों की संख्या",
+    "imei_number": "आईएमईआई नंबर",
+    "job_profile": "व्यवसाय",
+    "education": "शिक्षा",
+    "income_source": "आय का स्रोत",
+    "additional_details": "अतिरिक्त विवरण",
+    "conclusion": "निष्कर्ष"
+  },
+  "question_templates": {
+    "personal": "कृपया {field} की जानकारी दें",
+    "address": "कृपया {field} का पता बताएं",
+    "family": "कृपया {field} का नाम बताएं",
+    "incident": "कृपया {field} के बारे में बताएं",
+    "culprit": "कृपया {field} का विवरण दें",
+    "additional": "कृपया {field} की जानकारी दें"
+  },
+  "field_categories": {
+    "personal": [
+      "first_name",
+      "age",
+      "gender",
+      "mobile_number",
+      "aadhar_number",
+      "job_profile",
+      "education",
+      "income_source"
+    ],
+    "address": [
+      "current_address",
+      "permanent_address"
+    ],
+    "family": [
+      "father_name",
+      "mother_name",
+      "spouse_name",
+      "sibling_name"
+    ],
+    "incident": [
+      "incident_date",
+      "incident_time",
+      "incident_place",
+      "incident_description",
+      "stolen_items"
+    ],
+    "culprit": [
+      "culprit_details",
+      "number_of_culprits"
+    ],
+    "additional": [
+      "imei_number",
+      "additional_details",
+      "conclusion"
+    ]
+  },
+  "lexicons": {
+    "gender_terms": [
+      "पुरुष",
+      "महिला",
+      "अन्य",
+      "लड़का",
+      "लड़की",
+      "आदमी",
+      "औरत"
+    ],
+    "deny_terms": [
+      "नहीं",
+      "नहीं है",
+      "नहीं हैं",
+      "नहीं था",
+      "नहीं थी"
+    ],
+    "family_terms": {
+      "siblings": [
+        "भाई",
+        "बहन",
+        "भाई-बहन",
+        "भाई बहन",
+        "सिबलिंग"
+      ],
+      "father": [
+        "पिता",
+        "बाप",
+        "father"
+      ],
+      "mother": [
+        "माता",
+        "मां",
+        "मम्मी",
+        "mother"
+      ],
+      "spouse": [
+        "पति",
+        "पत्नी",
+        "पति/पत्नी",
+        "शौहर",
+        "बीवी",
+        "spouse"
+      ]
+    },
+    "number_words": {
+      "एक": 1,
+      "१": 1,
+      "दो": 2,
+      "२": 2,
+      "तीन": 3,
+      "३": 3,
+      "चार": 4,
+      "४": 4,
+      "पांच": 5,
+      "पाँच": 5,
+      "५": 5,
+      "छह": 6,
+      "६": 6,
+      "सात": 7,
+      "७": 7,
+      "आठ": 8,
+      "८": 8,
+      "नौ": 9,
+      "९": 9,
+      "दस": 10,
+      "१०": 10
+    },
+    "culprit": {
+      "seen_terms": [
+        "देखा",
+        "दिखा",
+        "सामने",
+        "करीब"
+      ],
+      "known_terms": [
+        "पहचानता",
+        "जानता",
+        "रिश्ता",
+        "पड़ोसी",
+        "सहकर्मी",
+        "क्लासमेट"
+      ],
+      "height": [
+        "लंबा",
+        "मध्यम",
+        "छोटा"
+      ],
+      "build": [
+        "दुबला",
+        "मध्यम",
+        "भारी",
+        "हलक़ा-भारी"
+      ],
+      "complexion": [
+        "गोरा",
+        "साँवला",
+        "काला",
+        "गेहुआं"
+      ],
+      "hair": [
+        "छोटे बाल",
+        "लंबे बाल",
+        "काले बाल",
+        "भूरे बाल"
+      ],
+      "clothing_top": [
+        "टी-शर्ट",
+        "टीशर्ट",
+        "शर्ट",
+        "कुर्ता",
+        "जैकेट",
+        "हुडी"
+      ],
+      "clothing_bottom": [
+        "जीन्स",
+        "पैंट",
+        "ट्राउज़र्स",
+        "शॉर्ट्स",
+        "लोअर"
+      ],
+      "marks": [
+        "टैटू",
+        "निशान",
+        "दाग",
+        "कट"
+      ],
+      "voice": [
+        "बोली",
+        "लहजा",
+        "एक्सेंट",
+        "तेज़ आवाज़",
+        "धीमी आवाज़"
+      ],
+      "weapon": [
+        "चाकू",
+        "बंदूक",
+        "पिस्तौल",
+        "डंडा"
+      ],
+      "vehicle": [
+        "बाइक",
+        "स्कूटर",
+        "कार",
+        "ऑटो"
+      ],
+      "direction": [
+        "पूर्व",
+        "पश्चिम",
+        "उत्तर",
+        "दक्षिण",
+        "दाईं",
+        "बाईं",
+        "आगे",
+        "पीछे"
+      ],
+      "unknown_terms": [
+        "अजनबी",
+        "नहीं देखा",
+        "नहीं पहचानता",
+        "पता नहीं"
+      ]
+    },
+    "job_profile_words": [
+      "इंजीनियर",
+      "engineer",
+      "डॉक्टर",
+      "doctor",
+      "टीचर",
+      "teacher",
+      "नौकरी",
+      "job",
+      "काम",
+      "work",
+      "व्यवसाय",
+      "business",
+      "वकील",
+      "lawyer",
+      "अध्यापक",
+      "professor",
+      "प्रोफेसर",
+      "नर्स",
+      "nurse",
+      "चिकित्सक",
+      "surgeon",
+      "डेंटिस्ट",
+      "dentist",
+      "व्यापारी",
+      "merchant",
+      "किसान",
+      "farmer",
+      "मजदूर",
+      "laborer",
+      "कर्मचारी",
+      "employee",
+      "अधिकारी",
+      "officer",
+      "पुलिस",
+      "police",
+      "सैनिक",
+      "soldier",
+      "शिक्षक",
+      "instructor",
+      "प्रशिक्षक",
+      "trainer"
+    ],
+    "currency_words": [
+      "रुपए",
+      "rupees",
+      "रुपये",
+      "रूपये",
+      "रु",
+      "rs",
+      "₹",
+      "paise",
+      "पैसे",
+      "लाख",
+      "lakh",
+      "करोड़",
+      "crore",
+      "thousand",
+      "हज़ार",
+      "मिलियन",
+      "million",
+      "बिलियन",
+      "billion"
+    ]
+  }
+}

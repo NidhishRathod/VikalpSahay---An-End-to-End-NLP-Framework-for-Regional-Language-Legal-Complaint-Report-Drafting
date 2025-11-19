@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>अनुवाद इंजन - VikalpSahay</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="translation-container">
+        <header class="translation-header">
+            <h1>🌐 अनुवाद इंजन</h1>
+            <p>हिंदी शिकायत रिपोर्ट को मराठी में अनुवाद करें</p>
+            <a href="/" class="back-link">← वापस चैटबॉट</a>
+        </header>
+
+        <div class="translation-content">
+            <div class="upload-section">
+                <h2>हिंदी TXT फ़ाइल अपलोड करें</h2>
+                <div class="upload-area" id="uploadArea">
+                    <input type="file" id="fileInput" accept=".txt" style="display: none;" onchange="handleFileSelect(event)">
+                    <div class="upload-placeholder" onclick="document.getElementById('fileInput').click()">
+                        <span class="upload-icon">📄</span>
+                        <p>फ़ाइल चुनें या यहाँ खींचें</p>
+                        <p class="file-info">केवल .txt फ़ाइलें</p>
+                    </div>
+                    <div class="file-selected" id="fileSelected" style="display: none;">
+                        <span id="fileName"></span>
+                        <button onclick="clearFile()">✕</button>
+                    </div>
+                </div>
+                <button class="translate-btn" id="translateBtn" onclick="translateFile()" disabled>
+                    <span>🔄</span> अनुवाद करें
+                </button>
+            </div>
+
+            <div class="translation-result" id="translationResult" style="display: none;">
+                <h2>मराठी अनुवाद</h2>
+                <div class="translation-preview" id="translationPreview"></div>
+                <div class="download-buttons">
+                    <button class="download-btn" onclick="downloadTranslationTxt()">
+                        <span>📥</span> TXT डाउनलोड
+                    </button>
+                    <button class="download-btn" onclick="downloadTranslationPdf()">
+                        <span>📄</span> PDF डाउनलोड
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/translation.js') }}"></script>
+</body>
+</html>
+

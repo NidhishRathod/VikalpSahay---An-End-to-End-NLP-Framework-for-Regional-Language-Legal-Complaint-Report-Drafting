@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VikalpSahay - Conversational AI for Legal Complaint Report Drafting</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <h2>शिकायत प्रारूप</h2>
+                <p class="subtitle">आवश्यक जानकारी</p>
+            </div>
+            
+            <div class="format-sections">
+                <div class="format-section" v-for="phase in phases" :key="phase.phase">
+                    <div class="phase-header" @click="togglePhase(phase.phase)">
+                        <span class="phase-number">चरण <span v-text="phase.phase"></span></span>
+                        <span class="phase-title" v-text="phase.title"></span>
+                        <span class="toggle-icon" v-if="expandedPhases.includes(phase.phase)">−</span>
+                        <span class="toggle-icon" v-else>+</span>
+                    </div>
+                    <div class="phase-fields" v-show="expandedPhases.includes(phase.phase)">
+                        <ul>
+                            <li v-for="field in phase.fields" :key="field" v-text="field"></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="sidebar-footer">
+                <a href="/translation" class="translation-link">
+                    <span>🌐</span> अनुवाद इंजन
+                </a>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Header -->
+            <header class="chat-header">
+                <h1>VikalpSahay</h1>
+                <p class="subtitle-header">Conversational AI for Legal Complaint Report Drafting</p>
+                <p class="greeting">आपकी कैसे सहायता कर सकता हूं?</p>
+            </header>
+
+            <!-- Chat Container -->
+            <div class="chat-container" id="chatContainer">
+                <div class="welcome-message">
+                    <div class="bot-message">
+                        <div class="message-content">
+                            <p>नमस्ते! मैं कांस्टेबल शर्मा हूं। मैं आपकी शिकायत रिपोर्ट तैयार करने में आपकी सहायता करूंगा।</p>
+                            <p>कृपया अपनी जानकारी हिंदी में दर्ज करें।</p>
+                        </div>
+                        <div class="message-time"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Progress Bar -->
+            <div class="progress-section" id="progressSection" style="display: none;">
+                <div class="progress-info">
+                    <span>पूर्णता: <strong id="completionPercentage">0%</strong></span>
+                </div>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progressFill" style="width: 0%"></div>
+                </div>
+            </div>
+
+            <!-- Input Area -->
+            <div class="input-area">
+                <textarea 
+                    id="userInput" 
+                    placeholder="अपना संदेश यहाँ टाइप करें..." 
+                    rows="3"
+                    onkeydown="handleKeyDown(event)"
+                ></textarea>
+                <button id="sendButton" onclick="sendMessage()">
+                    <span>📤</span> भेजें
+                </button>
+            </div>
+
+        </main>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/vue@2/dist/vue.js"></script>
+    <script src="{{ url_for('static', filename='js/chat.js') }}"></script>
+</body>
+</html>
+
